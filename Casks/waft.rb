@@ -16,14 +16,17 @@ cask "waft" do
 
   # Waft updates itself in place, so `brew upgrade` leaves it alone.
   auto_updates true
+  depends_on :macos
 
   app "Waft.app"
 
   # Waft isn't notarized yet, so macOS would refuse the first launch. Remove
   # this once releases are notarized.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Waft.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Waft.app"],
+        writable_paths: ["Waft.app"],
+        writable_base:  :appdir
   end
 
   zap trash: [
