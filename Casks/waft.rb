@@ -1,7 +1,7 @@
 # .github/workflows/update.yml keeps version and sha256 current.
 cask "waft" do
-  version "0.14.0"
-  sha256 "ae3521b96d7aa6f1dc9237610ee67dec875de4b143f95592482ae081763efab1"
+  version "0.15.0"
+  sha256 "78cb08305af88dd2c1b60f8a517b82c799902aab330653e5a71124c754ffdf80"
 
   url "https://github.com/Today20092/waft/releases/download/v#{version}/Waft_#{version}_universal.dmg",
       verified: "github.com/Today20092/waft/"
